@@ -1,3 +1,7 @@
-<div class="w-full h-fit bg-red-50">
-  <app-card/>
+<div class="w-full flex flex-col md:flex-row
+            gap-20 justify-center items-center
+            p-10">
+  @for(day of days; track $index){
+    <app-card [day]="day"/>
+  }
 </div>

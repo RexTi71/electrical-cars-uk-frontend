@@ -9,4 +9,10 @@ import {Card} from './card/card';
   styleUrl: './energy-mix.css',
   templateUrl: './energy-mix.html',
 })
-export class EnergyMix {}
+export class EnergyMix {
+  days = [
+    "Today",
+    "Tommorow",
+    "The day after tommorow"
+  ]
+}

@@ -1,9 +1,9 @@
-<div class="h-fit w-1/4 border-2
+<div class="h-fit p-5 border-2
             border-accent rounded-md
             flex flex-col gap-y-4
             items-center shadow-lg">
-  <h3 class="text-accent">{{ day() }}</h3>
-  <div echarts [options]="option" class="h-fit w-full">
-
+  <h3 class="text-accent text-3xl font-bold">{{ day() }}</h3>
+  <div echarts [options]="option" [theme]="theme.dark() ? 'dark' : ''" class="h-fit w-full">
   </div>
+  <h3 class="text-2xl">Clean energy share for this day: <b class="text-accent">{{energyShare()}}%</b></h3>
 </div>

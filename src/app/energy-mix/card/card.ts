@@ -1,6 +1,7 @@
-import {Component, signal} from '@angular/core';
+import {Component, inject, input} from '@angular/core';
 import type { EChartsCoreOption } from 'echarts/core';
 import {NgxEchartsDirective} from 'ngx-echarts';
+import {ThemeService} from '../../theme-switch/theme-service';
 
 @Component({
   imports: [
@@ -9,28 +10,27 @@ import {NgxEchartsDirective} from 'ngx-echarts';
   selector: 'app-card',
   styleUrl: './card.css',
   templateUrl: './card.html',
+  host: {class: 'w-full md:w-1/4 min-w-64 shrink-0'}
 })
 export class Card {
-  day = signal("Day");
-  option: EChartsCoreOption  = {
+  theme = inject(ThemeService);
+  day = input("Day");
+  energyShare = input("50")
+  option: EChartsCoreOption ={
+  backgroundColor: 'transparent',
     tooltip: {
       trigger: 'item'
     },
     legend: {
-      top: '5%',
+      top: '0%',
       left: 'center'
     },
     series: [
       {
-        name: 'Access From',
+        name: 'Energy share',
         type: 'pie',
         radius: ['40%', '70%'],
         avoidLabelOverlap: false,
-        itemStyle: {
-          borderRadius: 10,
-          borderColor: '#fff',
-          borderWidth: 2
-        },
         label: {
           show: false,
           position: 'center'
