@@ -15,8 +15,10 @@
 @theme{
   --color-accent: #37A02C;
   --color-main: var(--bg);
+  --color-foreground: var(--text);
 }
 body,html{
+  scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font);

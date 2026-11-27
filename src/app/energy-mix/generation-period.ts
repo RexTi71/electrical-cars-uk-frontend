@@ -4,7 +4,13 @@ export interface FuelShare {
 }
 
 export interface GenerationPeriod {
-  day: string;
+  day: Date;
   generationMix: FuelShare[];
   cleanEnergyShare: number;
+}
+
+export interface ChargeWindowType {
+  start: Date,
+  end: string,
+  cleanEnergyShare: number
 }

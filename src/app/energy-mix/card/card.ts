@@ -5,10 +5,12 @@ import {ThemeService} from '../../theme-switch/theme-service';
 import {EnergyMixService} from '../energy-mix-service';
 import {FuelShare, GenerationPeriod} from '../generation-period';
 import {map} from 'rxjs';
+import {DatePipe} from '@angular/common';
 
 @Component({
   imports: [
-    NgxEchartsDirective
+    NgxEchartsDirective,
+    DatePipe
   ],
   selector: 'app-card',
   styleUrl: './card.css',
@@ -20,17 +22,10 @@ export class Card implements OnInit{
   theme = inject(ThemeService);
   private energyMixService = inject(EnergyMixService);
   day = input(0);
-  dayText = signal("Day");
-  energyShare = signal(50);
-  fuelShare: WritableSignal<FuelShare[] | null> = signal(null);
-
+  apiData: WritableSignal<GenerationPeriod | null>  = signal(null);
   ngOnInit(): void {
     this.energyMixService.getDataForDay(this.day())
-      .subscribe(res => {
-        this.dayText.set(res.day);
-        this.energyShare.set(res.cleanEnergyShare)
-        this.fuelShare.set(res.generationMix)
-      });
+      .subscribe(res => this.apiData.set(res));
   }
 
   option = computed<EChartsCoreOption>(() => ({
@@ -45,7 +40,7 @@ export class Card implements OnInit{
       label: { show: false, position: 'center' },
       emphasis: { label: { show: true, fontSize: 40, fontWeight: 'bold' } },
       labelLine: { show: false },
-      data: (this.fuelShare() ?? []).map(m => ({ name: m.fuel, value: m.perc })),
+      data: (this.apiData()?.generationMix ?? []).map(m => ({ name: m.fuel, value: m.perc })),
     }],
   }));
 }

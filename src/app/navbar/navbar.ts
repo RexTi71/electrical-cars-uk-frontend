@@ -13,8 +13,8 @@ import {EnergyMix} from '../energy-mix/energy-mix';
 export class Navbar {
   menuOpen = signal(false);
   links = [
-    {path:"/#energy-mix", text: 'EnergyMix'},
-    {path:"/#charge-window", text: 'ChargeWindow'},
+    {path:"/#energy-mix", text: 'Energy Mix'},
+    {path:"/#charge-window", text: 'Charge Window'},
     {path:"/#chargers", text: 'Chargers'},
   ]
 }
