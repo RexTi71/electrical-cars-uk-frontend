@@ -1,1 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme{
+  --color-accent: #37A02C;
+  --color-dark: #1c1c1b;
+}
+body,html{
+  background-color: lightgray;
+}

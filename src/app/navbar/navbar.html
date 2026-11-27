@@ -1,0 +1,9 @@
+<nav class="fixed top-0 w-full shadow-md
+          bg-white p-3 flex flex-row gap-5 dark:bg-black
+          dark:text-white">
+  <h2 class="text-5xl">Electrical cars <span class="text-accent">UK</span></h2>
+  @for(link of links; track $index){
+    <a [href]="link.path" class="text-3xl">{{link.text}}</a>
+  }
+  <app-theme-switch/>
+</nav>

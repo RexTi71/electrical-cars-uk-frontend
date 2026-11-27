@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {Navbar} from './navbar/navbar';
+import {EnergyMix} from './energy-mix/energy-mix';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Navbar, EnergyMix],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
