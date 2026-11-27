@@ -1,0 +1,13 @@
+.menu-enter {
+  animation: menu-in 200ms ease-out;
+}
+.menu-leave {
+  animation: menu-out 150ms ease-in;
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+}
+@keyframes menu-out {
+  to { opacity: 0; transform: translateY(-0.5rem); }
+}

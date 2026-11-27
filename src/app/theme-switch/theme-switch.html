@@ -3,12 +3,11 @@
   (click)="theme.toggle()"
   type="button"
   aria-label="Toggle dark mode"
-  class="relative flex h-10 w-10 items-center justify-center
-         rounded-xl
-         bg-gray-100 text-accent
+  class="relative cursor-pointer flex h-10 w-10 items-center justify-center shadow-md
+         rounded-xl border border-gray-400
+         bg-main text-accent
          transition-all duration-200
          hover:bg-gray-200 hover:scale-105
-         dark:bg-gray-800
          dark:hover:bg-gray-700"
 >
   @if (theme.dark()) {

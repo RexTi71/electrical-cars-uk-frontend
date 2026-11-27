@@ -1,11 +1,24 @@
+@import "@fontsource/sansation/400.css";
+@import "@fontsource/sansation/700.css";
 
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
-
+:root{
+  --bg: #ffffff;
+  --text: #111111;
+  --font: "Sansation", sans-serif;
+}
+.dark {
+  --bg: #424141;
+  --text: #ffffff;
+}
 @theme{
   --color-accent: #37A02C;
-  --color-dark: #1c1c1b;
+  --color-main: var(--bg);
 }
 body,html{
-  background-color: lightgray;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  transition: background-color 200ms, color 200ms;
 }

@@ -1,8 +1,7 @@
-<nav class="fixed top-0 w-full shadow-md bg-white p-3 flex items-center
-            dark:bg-black dark:text-white">
+<nav class="fixed top-0 w-full shadow-md p-3 flex items-center">
 
   <h2 class="flex-1 text-4xl md:text-5xl">
-    Electrical cars <span class="text-accent">UK</span>
+    Electrical Cars <b class="text-accent">UK</b>
   </h2>
 
   <div class="hidden md:flex gap-10 ">
@@ -19,8 +18,10 @@
   </div>
 
   @if (menuOpen()) {
-    <div class="md:hidden absolute top-full left-0 w-full bg-white dark:bg-black
-                shadow-md flex flex-col gap-4 p-4">
+    <div animate.enter="menu-enter" animate.leave="menu-leave"
+         class="md:hidden absolute top-full left-0 w-full bg-main
+              shadow-md flex flex-col gap-4 p-4
+              border-t border-t-gray-500">
       @for (link of links; track link.path) {
         <a [href]="link.path" class="text-2xl" (click)="menuOpen.set(false)">
           {{ link.text }}

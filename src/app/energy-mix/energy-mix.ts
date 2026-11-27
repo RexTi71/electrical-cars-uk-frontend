@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
+import {Card} from './card/card';
 
 @Component({
-  imports: [],
+  imports: [
+    Card
+  ],
   selector: 'app-energy-mix',
   styleUrl: './energy-mix.css',
   templateUrl: './energy-mix.html',
