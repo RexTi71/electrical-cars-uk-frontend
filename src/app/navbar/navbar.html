@@ -1,9 +1,32 @@
-<nav class="fixed top-0 w-full shadow-md
-          bg-white p-3 flex flex-row gap-5 dark:bg-black
-          dark:text-white">
-  <h2 class="text-5xl">Electrical cars <span class="text-accent">UK</span></h2>
-  @for(link of links; track $index){
-    <a [href]="link.path" class="text-3xl">{{link.text}}</a>
+<nav class="fixed top-0 w-full shadow-md bg-white p-3 flex items-center
+            dark:bg-black dark:text-white">
+
+  <h2 class="flex-1 text-4xl md:text-5xl">
+    Electrical cars <span class="text-accent">UK</span>
+  </h2>
+
+  <div class="hidden md:flex gap-10 ">
+    @for (link of links; track link.path) {
+      <a [href]="link.path" class="text-2xl lg:text-3xl">{{ link.text }}</a>
+    }
+  </div>
+
+  <div class="md:flex-1 flex justify-end items-center gap-3">
+    <app-theme-switch />
+    <button class="md:hidden text-3xl" (click)="menuOpen.set(!menuOpen())">
+      {{ menuOpen() ? '✕' : '☰' }}
+    </button>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="md:hidden absolute top-full left-0 w-full bg-white dark:bg-black
+                shadow-md flex flex-col gap-4 p-4">
+      @for (link of links; track link.path) {
+        <a [href]="link.path" class="text-2xl" (click)="menuOpen.set(false)">
+          {{ link.text }}
+        </a>
+      }
+    </div>
   }
-  <app-theme-switch/>
+
 </nav>

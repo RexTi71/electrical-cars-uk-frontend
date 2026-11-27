@@ -4,7 +4,7 @@ import {Navbar} from './navbar/navbar';
 import {EnergyMix} from './energy-mix/energy-mix';
 
 @Component({
-  imports: [RouterOutlet, Navbar, EnergyMix],
+  imports: [Navbar, EnergyMix],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
