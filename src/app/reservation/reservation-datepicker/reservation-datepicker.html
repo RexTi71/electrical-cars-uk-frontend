@@ -33,8 +33,10 @@
     </div>
 
   </div>
+  <form class="contents">
+
     <input class="bg-main w-60 m-auto p-2.5 rounded-2xl focus:outline-0"
-           type="email" name="email" placeholder="email address">
+           type="email" [formControl]="email" placeholder="email address">
 
   @if (selected() !== null) {
     <p class="text-center text-white">
@@ -54,4 +56,5 @@
       Book
     </button>
   </div>
+  </form>
 </div>

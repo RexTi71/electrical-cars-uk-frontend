@@ -1,27 +1,33 @@
-import {Component, computed, input, signal} from '@angular/core';
-import {FormsModule} from '@angular/forms';
+import {Component, computed, inject, input, signal} from '@angular/core';
+import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {RouterLink} from '@angular/router';
+import {ReservationService} from '../reservation-service';
+import {ReservationRequest} from '../reservation-request';
+import {DateTime} from 'luxon';
 
 const toHours = (date: string, hour: number) => Date.parse(date) / 3_600_000 + hour;
 
 @Component({
   imports: [
     FormsModule,
-    RouterLink
+    RouterLink,
+    ReactiveFormsModule
   ],
   selector: 'app-reservation-datepicker',
   styleUrl: './reservation-datepicker.css',
   templateUrl: './reservation-datepicker.html',
 })
 export class ReservationDatepicker {
+  private service = inject(ReservationService);
 
   id = input.required<string>();
 
   day = signal(new Date().toLocaleDateString('en-GB'));
   duration = signal(1);
   selected = signal<number | null>(null);
+  email = new FormControl('');
   error = signal<string | null>(null);
-
+  readonly ZONE = 'Europe/London';
   readonly durations = [1, 2, 3, 4, 5, 6];
   readonly hours = Array.from({ length: 24 }, (_, i) => i);
 
@@ -70,5 +76,18 @@ export class ReservationDatepicker {
   }
 
   submit() {
+    const sel = this.selected();
+    if (sel === null) return;
+
+    const start = DateTime.fromISO(this.day(),{zone: this.ZONE}).set({ hour: sel });
+    const end = start.plus({ hours: this.duration() });
+    const request: ReservationRequest ={
+      chargerId: Number(this.id()),
+      start: start.toJSDate(),
+      end: end.toJSDate(),
+      email: this.email.value ?? '',
+    }
+    this.service.sendBookingRequest(request);
+
   }
 }
