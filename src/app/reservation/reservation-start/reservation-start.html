@@ -1,0 +1,41 @@
+<div class="grid h-full gap-5 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]
+            md:grid-cols-2 md:grid-rows-1">
+
+  <div class="min-h-0 flex flex-col">
+    <h2 class="text-center text-2xl md:text-4xl py-5">
+      Make a reservation for a
+      <span class="text-green-900 text-shadow-2xs/20 text-shadow-white font-bold">charger</span>
+    </h2>
+
+    <div class="flex-1 min-h-0 bg-white rounded-3xl shadow-lg
+                flex flex-col divide-y divide-slate-100 overflow-y-auto">
+      @for (g of [1,2,3,4,5,6,7,8,9,10]; track g) {
+        <button [routerLink]="['/charger', g]" class="group w-full flex items-center justify-between gap-3 px-6 py-4
+                       bg-main text-left
+                       hover:bg-slate-50 active:bg-slate-100
+                       focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600
+                       transition-colors cursor-pointer">
+
+          <div class="flex flex-col gap-0.5">
+            <span class="text-base font-semibold text-slate-900">
+              Charger {{ g }}
+            </span>
+            <span class="text-sm text-slate-500">
+              Localization x
+            </span>
+          </div>
+
+          <svg class="w-4 h-4 shrink-0 text-slate-400 transition-transform duration-150
+                      group-hover:translate-x-1 group-hover:text-slate-600"
+               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+
+        </button>
+      }
+    </div>
+  </div>
+  <div class="flex items-center justify-center">Here will be list of reservations</div>
+
+</div>

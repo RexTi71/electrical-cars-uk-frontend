@@ -11,7 +11,7 @@
       name="hours"
       formControlName="hours"
       type="number"
-      min="0"
+      min="1"
       max="6"
       placeholder="Hours (1–6)"
     />
@@ -19,7 +19,10 @@
       <p class="text-red-700 text-sm">Enter a number from 1 to 6</p>
     }
     <button
-      class="bg-accent text-white  rounded-4xl cursor-pointer px-5 py-2.5 shadow-md w-52"
+      class="bg-accent text-white rounded-4xl cursor-pointer px-5 py-2.5 shadow-md w-52
+         hover:bg-green-800 hover:shadow-lg
+         active:bg-green-950 active:scale-[0.97] active:shadow-sm
+         transition duration-150 ease-out"
       type="submit"
     >
       Calculate

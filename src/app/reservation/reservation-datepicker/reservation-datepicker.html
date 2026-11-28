@@ -1,0 +1,57 @@
+<div class="flex flex-col h-full min-h-0 gap-4">
+  <h2 class="text-center text-2xl md:text-4xl">Charger {{ id() }}</h2>
+
+  <input type="date" [ngModel]="day()" (ngModelChange)="setDay($event)"
+         class="rounded-xl p-3 bg-main w-full md:w-auto md:self-center" />
+
+
+  <div class="flex items-center justify-center gap-2 text-white">
+    <span class="text-sm">Time:</span>
+    @for (d of durations; track d) {
+      <button (click)="setDuration(d)"
+              [class.bg-white]="duration() === d"
+              [class.text-green-900]="duration() === d"
+              class="w-10 h-10 rounded-xl bg-white/15 cursor-pointer hover:bg-white/25 transition">
+        {{ d }}h
+      </button>
+    }
+  </div>
+
+  <div class="flex-1 min-h-0 overflow-y-auto">
+    <div class="grid grid-cols-3 md:grid-cols-4 gap-2">
+      @for (s of slots(); track s.hour) {
+        <button
+          [disabled]="s.taken"
+          (click)="selected.set(s.hour)"
+          [class.bg-white]="s.inRange"
+          [class.text-green-900]="s.inRange"
+          class="rounded-xl py-3 text-sm cursor-pointer bg-white/15 text-white hover:bg-white/25 transition
+                     disabled:opacity-40 disabled:line-through disabled:cursor-not-allowed disabled:hover:bg-white/15">
+          {{ fmt(s.hour) }}
+        </button>
+      }
+    </div>
+
+  </div>
+    <input class="bg-main w-60 m-auto p-2.5 rounded-2xl focus:outline-0"
+           type="email" name="email" placeholder="email address">
+
+  @if (selected() !== null) {
+    <p class="text-center text-white">
+      {{ fmt(selected()!) }} – {{ fmt(selected()! + duration()) }} ({{ duration() }} h)
+    </p>
+  }
+
+  @if (error()) {
+    <p class="text-center text-red-100 bg-red-700/60 rounded-xl p-2">{{ error() }}</p>
+  }
+
+  <div class="flex gap-3 justify-center">
+    <a routerLink="/" class="px-4 py-3 rounded-xl bg-white/15 text-white hover:bg-white/25">← Back</a>
+    <button [disabled]="selected() === null" (click)="submit()"
+            class="px-4 py-3 rounded-xl bg-white text-green-900 font-semibold
+                       disabled:opacity-40 disabled:cursor-not-allowed">
+      Book
+    </button>
+  </div>
+</div>

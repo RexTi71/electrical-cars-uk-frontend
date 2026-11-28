@@ -6,7 +6,10 @@
 
   <div class="hidden md:flex gap-10 ">
     @for (link of links; track link.path) {
-      <a [href]="link.path" class="text-2xl lg:text-3xl">{{ link.text }}</a>
+      <a [href]="link.path" class="text-2xl  lg:text-3xl relative
+      after:transition-width after:delay-100 after:duration-300 after:content-[' '] after:w-0 after:h-1 after:absolute after:-bottom-1
+      after:left-0 after:bg-accent
+      hover:after:w-full">{{ link.text }}</a>
     }
   </div>
 
