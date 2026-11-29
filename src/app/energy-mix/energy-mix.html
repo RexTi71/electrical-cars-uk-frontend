@@ -2,7 +2,7 @@
 <div class="w-full flex flex-col md:flex-row
             gap-20 justify-center items-center
             p-10">
-  @for(day of [0,1,2]; track day){
-    <app-card [day]=day />
+  @for(data of apiData(); track data.day;let i = $index){
+    <app-card [energyMix]="apiData().at($index)" [cleanest]="i === bestIndex()" />
   }
 </div>

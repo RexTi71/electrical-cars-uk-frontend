@@ -1,57 +1,62 @@
-<div class="grid h-full gap-5 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]
-            md:grid-cols-2 md:grid-rows-1">
+<div class="max-w-5xl mx-auto grid gap-6 md:grid-cols-5 items-stretch">
 
-  <div class="min-h-0 flex flex-col">
-    <h2 class="text-center text-2xl md:text-4xl py-5">
+  <!-- rezerwacja (główna akcja) -->
+  <section class="md:col-span-3 bg-main rounded-3xl shadow-lg p-5 flex flex-col gap-4">
+    <h2 class="text-2xl md:text-3xl">
       Make a reservation for a
-      <span class="text-green-900 text-shadow-2xs/20 text-shadow-white font-bold">charger</span>
+      <span class="text-green-900 font-bold">charger</span>
     </h2>
 
-    <div class="flex-1 min-h-0 bg-main rounded-3xl shadow-lg
-                flex flex-col divide-y divide-slate-100 overflow-y-auto">
+    <div class="max-h-96 overflow-y-auto rounded-2xl border border-slate-100
+                flex flex-col divide-y divide-slate-100">
       @for (charger of chargers(); track charger.id) {
-        <button [routerLink]="['/charger', charger.id]" class="group w-full flex items-center justify-between gap-3 px-6 py-4
-                       bg-main text-left
-                       hover:bg-slate-50 active:bg-slate-100
-                       focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600
-                       transition-colors cursor-pointer">
-
+        <a [routerLink]="['/charger', charger.id]"
+           class="group flex items-center justify-between gap-3 px-5 py-4
+                  hover:bg-slate-50 active:bg-slate-200
+                  focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600
+                  transition-colors">
           <div class="flex flex-col gap-0.5">
-            <span class="text-base font-semibold text-slate-900">
+            <span class="font-semibold text-slate-900">
               Charger <span class="text-accent">{{ charger.name }}</span>
             </span>
-            <span class="text-sm text-slate-500">
-              {{charger.localization}}
-            </span>
+            <span class="text-sm text-slate-500">{{ charger.localization }}</span>
           </div>
-
           <svg class="w-4 h-4 shrink-0 text-slate-400 transition-transform duration-150
                       group-hover:translate-x-1 group-hover:text-slate-600"
                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18l6-6-6-6"/>
           </svg>
-
-        </button>
-      }
-      @if(chargers().length === 0){
-        <p class="m-auto text-base md:text-2xl">Something went wrong when loading chargers</p>
+        </a>
+      } @empty {
+        <p class="p-6 text-center text-slate-500">Something went wrong when loading chargers</p>
       }
     </div>
-  </div>
-  <div class="flex flex-col gap-y-5 items-center justify-center">
-    <h2 class="text-4xl/15">Check reservations for email</h2>
-    <form class="contents" (ngSubmit)="submit()">
-      <input class="bg-main rounded-2xl p-2.5 focus:outline-0" [formControl]="email" type="email" placeholder="email address">
-      @if(hasErrors() && email.hasError('required')){
-        <app-error-notification message="This field is required"/>
-      }
-      @if(hasErrors() && email.hasError('email')){
-       <app-error-notification message="Must be a valid email"/>
-      }
-      <input [disabled]="!email.dirty" class="bg-main rounded-4xl p-2.5 px-5 shadow-md cursor-pointer disabled:cursor-not-allowed
-                                              transition-background duration-300 ease-out hover:bg-green-900/50 active:bg-green-900/70 active:scale-[0.97]" type="submit" value="Check">
-    </form>
-  </div>
+  </section>
 
+  <!-- sprawdzanie rezerwacji -->
+  <form class="md:col-span-2 bg-main rounded-3xl shadow-lg p-5 flex flex-col gap-4"
+        (ngSubmit)="submit()">
+    <h2 class="text-2xl md:text-3xl">Your reservations</h2>
+    <div class="flex-1 flex flex-col justify-center gap-3">
+      <p class="text-sm text-slate-500">Enter the email you booked with.</p>
+      <input class="bg-main border border-slate-200 rounded-2xl p-3 focus:outline-0"
+             [formControl]="email" type="email" placeholder="email address">
+
+      <div class="min-h-6">
+        @if (hasErrors() && email.hasError('required')) {
+          <app-error-notification message="This field is required"/>
+        }
+        @if (hasErrors() && email.hasError('email')) {
+          <app-error-notification message="Must be a valid email"/>
+        }
+      </div>
+    </div>
+    <button type="submit" [disabled]="!email.dirty"
+            class="bg-accent text-white rounded-2xl py-3 font-semibold cursor-pointer
+                   hover:brightness-110 active:scale-[0.98] transition
+                   disabled:opacity-40 disabled:cursor-not-allowed">
+      Check
+    </button>
+  </form>
 </div>

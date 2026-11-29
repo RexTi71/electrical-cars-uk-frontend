@@ -9,9 +9,8 @@ export class EnergyMixService {
   private httpClient = inject(HttpClient);
 
   //TODO:Temporary retrieving file to not call api everytime
-  getDataForDay(day: number) : Observable<GenerationPeriod>{
-    return this.httpClient.get<GenerationPeriod[]>('/data/generation-mix-example.json')
-      .pipe(map(res => res[day]));
+  getDataForDay(){
+    return this.httpClient.get<GenerationPeriod[]>('/data/generation-mix-example.json');
   }
   //TODO:Temporary retrieving file to not call api everytime
   getChargeWindow(hours: number) {

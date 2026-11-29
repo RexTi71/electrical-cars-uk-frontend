@@ -1,20 +1,41 @@
 <div class="bg-linear-to-b from-[#6eee87] to-[#5fc52e] dark:to-[#111e0b]
-            border border-gray-400
             px-6 py-12 sm:px-10
             flex-1 flex flex-col md:flex-row items-center justify-center
             gap-8 md:gap-24">
   <form class="flex flex-col gap-6 items-center
                justify-center w-full md:w-fit mx-auto" [formGroup]="chargeForm" (ngSubmit)="onSubmit()">
     <h2 class="text-3xl/10 md:text-4xl/15 text-center">Find best window for charging</h2>
-    <input
-      class="bg-main rounded-4xl focus:outline-0 px-4 py-2.5 w-72"
-      name="hours"
-      formControlName="hours"
-      type="number"
-      min="1"
-      max="6"
-      placeholder="Hours (1–6)"
-    />
+    <div class="relative inline-flex items-center w-72">
+      <input
+        class="bg-main rounded-4xl focus:outline-0 pl-4 pr-9 py-2.5 w-full [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        name="hours"
+        formControlName="hours"
+        type="number"
+        min="1"
+        max="6"
+        placeholder="Hours (1–6)"
+      />
+      <div class="absolute right-3 flex flex-col text-gray-500">
+        <button
+          type="button"
+          (click)="step('hours', 1, 1, 6)"
+          aria-label="Increase hours"
+          class="leading-none hover:text-gray-900 active:scale-95 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M14.77 12.79a.75.75 0 01-1.06-.02L10 8.832 6.29 12.77a.75.75 0 11-1.08-1.04l4.25-4.5a.75.75 0 011.08 0l4.25 4.5a.75.75 0 01-.02 1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          (click)="step('hours', -1, 1, 6)"
+          aria-label="Decrease hours"
+          class="leading-none hover:text-gray-900 active:scale-95 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+      </div>
+    </div>
     @if (chargeForm.controls.hours.touched && chargeForm.controls.hours.errors) {
       <app-error-notification message="Enter a number from 1 to 6"/>
     }

@@ -30,6 +30,15 @@ export class ChargeWindow {
   fmt(iso: string) {
     return DateTime.fromISO(iso, { zone: this.ZONE }).toFormat("ccc d LLL, h.mma");
   }
+  step(controlName: string, delta: number, min: number, max: number) {
+    const ctrl = this.chargeForm.get(controlName);
+    if (!ctrl) return;
+
+    const current = Number(ctrl.value ?? min - delta);
+    const next = Math.min(max, Math.max(min, current + delta));
+    ctrl.setValue(next);
+    ctrl.markAsDirty();
+  }
   onSubmit():void {
     if (this.chargeForm.invalid) {
       this.chargeForm.markAllAsTouched();

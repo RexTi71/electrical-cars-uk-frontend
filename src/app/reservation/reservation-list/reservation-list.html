@@ -1,9 +1,9 @@
 <div class="grid grid-cols-1 md:grid-cols-2 h-full w-full">
-  <div class="flex flex-col gap-y-5 items-center justify-center ">
+  <div class="flex flex-col gap-y-5 items-center justify-center">
     <h2 class=" mx-auto text-4xl">Preview and cancel <br>any of your booking</h2>
     <a routerLink="/" class="px-4 py-3 rounded-xl bg-white/15 text-white hover:bg-white/25">← Back</a>
   </div>
-  <div class="flex-1 min-h-0 bg-main rounded-3xl shadow-lg
+  <div class="flex-1 bg-main rounded-3xl p-5 min-h-96 shadow-lg
                 flex flex-col divide-y divide-slate-100 overflow-y-auto">
     @for (reservation of reservations(); track reservation.id) {
       <button class="group w-full flex items-center justify-between gap-3 px-6 py-4
@@ -13,11 +13,12 @@
                        transition-colors cursor-pointer" (click)="cancel(reservation.id)">
 
         <div class="flex flex-col gap-0.5">
-            <span class="text-base font-semibold text-slate-900">
+            <span class="text-xl font-semibold text-slate-900">
               Charger <span class="text-accent">{{ reservation.chargerName }} </span>
             </span>
+          <p class="text-slate-600 text-base/8">{{reservation.chargerLocalization}}</p>
           <span class="text-sm text-slate-500">
-              <span class="mr-3">{{reservation.chargerLocalization}}</span> {{fmt(reservation.start)}} -> {{fmt(reservation.end)}}
+              {{fmt(reservation.start)}} -> {{fmt(reservation.end)}}
             </span>
         </div>
         <div class="bg-red-400/70 rounded-[100%] p-1 shrink-0  transition-transform duration-150
