@@ -15,7 +15,6 @@ import {ErrorNotification} from '../../shared/error-notification/error-notificat
   selector: 'app-reservation-start',
   styleUrl: './reservation-start.css',
   templateUrl: './reservation-start.html',
-
 })
 export class ReservationStart {
   private service = inject(ReservationService);

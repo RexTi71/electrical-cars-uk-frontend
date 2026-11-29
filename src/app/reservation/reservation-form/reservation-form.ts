@@ -5,6 +5,7 @@ import {ReservationService} from '../reservation-service';
 import {ReservationRequest, ReservationResponse} from '../reservation-request';
 import {DateTime} from 'luxon';
 import {ErrorNotification} from '../../shared/error-notification/error-notification';
+import {ToastService} from '../../shared/toast/toast-service';
 
 const HOUR = 3_600_000;
 
@@ -12,7 +13,7 @@ const HOUR = 3_600_000;
   imports: [FormsModule, RouterLink, ReactiveFormsModule, ErrorNotification],
   selector: 'app-reservation-datepicker',
   styleUrl: './reservation-form.css',
-  templateUrl: './reservation-form.html',
+  templateUrl: './reservation-form.html'
 })
 export class ReservationForm {
   readonly ZONE = 'Europe/London';
@@ -20,6 +21,7 @@ export class ReservationForm {
   readonly hours = Array.from({ length: 24 }, (_, i) => i);
   readonly today = DateTime.now().setZone(this.ZONE).toISODate()!;
   private service = inject(ReservationService);
+  private toastService = inject(ToastService);
 
   id = input.required<string>();
 
@@ -91,9 +93,10 @@ export class ReservationForm {
       email: this.email.value ?? '',
     };
 
-    this.service.sendBookingRequest(request).subscribe(()=>{
+    this.service.sendBookingRequest(request).subscribe((res)=>{
         this.selected.set(null);
         this.load(request.chargerId, DateTime.fromISO(this.day(), { zone: this.ZONE }));
+        this.toastService.success(res.response);
     });
   }
 }

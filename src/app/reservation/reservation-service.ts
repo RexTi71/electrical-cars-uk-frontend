@@ -23,9 +23,10 @@ export class ReservationService {
   }
 
   sendBookingRequest(request: ReservationRequest){
-    return this.httpClient.post('http://localhost:8080/api/reservations', request);
+    return this.httpClient.post<{response: string}>('http://localhost:8080/api/reservations', request);
   }
   cancelReservation(id: number){
-    return this.httpClient.delete(`http://localhost:8080/api/reservations/${id}`);
+    return this.httpClient.delete(`http://localhost:8080/api/reservations/${id}`,
+      {observe: 'response'});
   }
 }

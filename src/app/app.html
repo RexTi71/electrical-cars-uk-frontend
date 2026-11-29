@@ -2,7 +2,7 @@
 
 <main class="w-full">
   <section id="energy-mix" class="w-full flex flex-col scroll-mt-[40vh]">
-    <app-energy-mix class="flex-1 flex flex-col"/>
+    <app-energy-mix animate.enter="pop-up" class="flex-1 flex flex-col"/>
   </section>
   <section id="charge-window" >
     <app-charge-window class="block"/>
@@ -10,4 +10,10 @@
   <section id="chargers" >
     <router-outlet/>
   </section>
+  @if (toastService.toast().visible) {
+    <app-toast animate.enter="pop-up"
+               animate.leave="fade-out"
+               [isError]="toastService.toast().isError"
+               [message]="toastService.toast().message"/>
+  }
 </main>

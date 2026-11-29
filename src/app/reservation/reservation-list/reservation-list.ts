@@ -3,6 +3,7 @@ import {ReservationService} from '../reservation-service';
 import {ReservationResponse} from '../reservation-request';
 import {RouterLink} from '@angular/router';
 import {DateTimeFmtPipe} from '../../shared/date-time-fmt-pipe';
+import {ToastService} from '../../shared/toast/toast-service';
 
 @Component({
   imports: [
@@ -15,6 +16,8 @@ import {DateTimeFmtPipe} from '../../shared/date-time-fmt-pipe';
 })
 export class ReservationList {
   private service = inject(ReservationService);
+  private toastService = inject(ToastService);
+
   email = input.required<string>();
   reservations = signal<ReservationResponse[]>([]);
   readonly ZONE = 'Europe/London';
@@ -27,7 +30,11 @@ export class ReservationList {
     });
   }
   cancel(id: number){
-    this.service.cancelReservation(id).subscribe();
+    this.service.cancelReservation(id).subscribe(res =>{
+      if(res.status === 204){
+        this.toastService.success('Successfully canceled reservation');
+      }
+    });
     this.reservations.update(a => a.splice(id,1));
   }
 }
