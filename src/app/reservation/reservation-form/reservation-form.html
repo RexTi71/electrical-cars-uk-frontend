@@ -33,11 +33,15 @@
       }
     </div>
   </div>
-  
+
   <!--Email form-->
-  <form class="contents">
-    <input class="bg-main w-60 m-auto p-2.5 rounded-2xl focus:outline-0"
-           type="email" [formControl]="email" placeholder="email address">
+  <form class="contents" (ngSubmit)="submit()">
+
+    <section class="m-auto">
+      <p class="text-sm text-white">Enter the email to book with.</p>
+      <input class="bg-main w-60 m-auto p-2.5 rounded-2xl focus:outline-0"
+             type="email" [formControl]="email" placeholder="email address">
+    </section>
 
   @if (selected() !== null) {
     <p class="text-center text-white">
@@ -45,13 +49,16 @@
     </p>
   }
 
-  @if (error()) {
-    <app-error-notification [message]="error()!"/>
+  @if (this.email.touched && this.email.hasError('required')) {
+    <app-error-notification message="Email field is required"/>
   }
 
+  @if (this.email.touched && this.email.hasError('email')) {
+    <app-error-notification message="Must be a valid email"/>
+  }
   <div class="flex gap-3 justify-center">
     <a routerLink="/" class="px-4 py-3 rounded-xl bg-white/15 text-white hover:bg-white/25">← Back</a>
-    <button [disabled]="selected() === null" (click)="submit()"
+    <button type="submit" [disabled]="selected() === null"
             class="px-4 py-3 rounded-xl bg-white text-green-900 font-semibold
                        cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
       Book

@@ -1,5 +1,5 @@
 import {Component, computed, effect, inject, input, signal} from '@angular/core';
-import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {FormControl, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RouterLink} from '@angular/router';
 import {ReservationService} from '../reservation-service';
 import {ReservationRequest, ReservationResponse} from '../reservation-request';
@@ -26,8 +26,8 @@ export class ReservationForm {
   day = signal(this.today);
   duration = signal(1);
   selected = signal<number | null>(null);
-  email = new FormControl('');
-  error = signal<string | null>(null);
+  email = new FormControl('',
+    [Validators.required, Validators.email]);
 
   reservations = signal<ReservationResponse[]>([]);
 
@@ -40,10 +40,8 @@ export class ReservationForm {
   }
 
   private load(id: number, from: DateTime) {
-    this.service.getAllReservationsForCharger(id, from).subscribe({
-      next: list => this.reservations.set(list),
-      error: () => this.error.set('Could not load reservations.'),
-    });
+    this.service.getAllReservationsForCharger(id, from).subscribe(
+    list => this.reservations.set(list),);
   }
 
   slots = computed(() => {
@@ -93,13 +91,9 @@ export class ReservationForm {
       email: this.email.value ?? '',
     };
 
-    this.service.sendBookingRequest(request).subscribe({
-      next: () => {
-        this.error.set(null);
+    this.service.sendBookingRequest(request).subscribe(()=>{
         this.selected.set(null);
         this.load(request.chargerId, DateTime.fromISO(this.day(), { zone: this.ZONE }));
-      },
-      error: () => this.error.set('Could not create the reservation.'),
     });
   }
 }
