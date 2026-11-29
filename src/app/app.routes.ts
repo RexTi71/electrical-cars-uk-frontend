@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import {ReservationStart} from './reservation/reservation-start/reservation-start';
 import {ReservationShell} from './reservation/reservation-shell/reservation-shell';
-import {ReservationDatepicker} from './reservation/reservation-datepicker/reservation-datepicker';
+import {ReservationForm} from './reservation/reservation-form/reservation-form.component';
 
 export const routes: Routes = [
   {
@@ -14,7 +14,7 @@ export const routes: Routes = [
     },
     {
       path: 'charger/:id',
-      component: ReservationDatepicker
+      component: ReservationForm
     },
     ]
   },

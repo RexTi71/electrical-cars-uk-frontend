@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReservationDatepicker } from './reservation-datepicker';
+import { ReservationForm } from './reservation-form.component';
 
 describe('ReservationDatepicker', () => {
-  let component: ReservationDatepicker;
-  let fixture: ComponentFixture<ReservationDatepicker>;
+  let component: ReservationForm;
+  let fixture: ComponentFixture<ReservationForm>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ReservationDatepicker],
+      imports: [ReservationForm],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ReservationDatepicker);
+    fixture = TestBed.createComponent(ReservationForm);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

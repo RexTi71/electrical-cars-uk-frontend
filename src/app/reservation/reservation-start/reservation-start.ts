@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import {Component, inject, signal} from '@angular/core';
 import {RouterLink} from '@angular/router';
+import {ReservationService} from '../reservation-service';
+import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [
@@ -10,4 +12,8 @@ import {RouterLink} from '@angular/router';
   templateUrl: './reservation-start.html',
 
 })
-export class ReservationStart {}
+export class ReservationStart {
+  private service = inject(ReservationService);
+
+  chargers = toSignal(this.service.getAllChargers(), {initialValue: []});
+}

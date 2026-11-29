@@ -1,13 +1,22 @@
 import {inject, Service} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {ReservationRequest} from './reservation-request';
+import {Charger, ReservationRequest, ReservationResponse} from './reservation-request';
+import {DateTime} from 'luxon';
 
 @Service()
 export class ReservationService {
   private httpClient = inject(HttpClient);
 
-
+  getAllChargers(){
+    return this.httpClient.get<Charger[]>('http://localhost:8080/api/chargers');
+  }
+  getAllReservationsForCharger(id: number, from: DateTime) {
+    return this.httpClient.get<ReservationResponse[]>(
+      `http://localhost:8080/api/reservations/${id}`,
+      { params: { date: from.toUTC().toISO()! } }
+    );
+  }
   sendBookingRequest(request: ReservationRequest){
-    this.httpClient.post('http://localhost:8080/api/reservations', request).subscribe();
+    return this.httpClient.post('http://localhost:8080/api/reservations', request);
   }
 }
