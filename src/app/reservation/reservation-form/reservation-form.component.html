@@ -6,7 +6,7 @@
 
 
   <div class="flex items-center justify-center gap-2 text-white">
-    <span class="text-sm">Time:</span>
+    <span class="text-sm">Duration:</span>
     @for (d of durations; track d) {
       <button (click)="setDuration(d)"
               [class.bg-white]="duration() === d"
@@ -45,7 +45,7 @@
   }
 
   @if (error()) {
-    <p class="text-center text-red-100 bg-red-700/60 rounded-xl p-2">{{ error() }}</p>
+    <app-error-notification [message]="error()!"/>
   }
 
   <div class="flex gap-3 justify-center">

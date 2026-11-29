@@ -10,6 +10,7 @@ export interface ReservationRequest {
 export interface ReservationResponse {
   id: number,
   chargerName: string,
+  chargerLocalization: string,
   start: string,
   end: string
 }

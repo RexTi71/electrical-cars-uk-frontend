@@ -4,11 +4,12 @@ import {RouterLink} from '@angular/router';
 import {ReservationService} from '../reservation-service';
 import {ReservationRequest, ReservationResponse} from '../reservation-request';
 import {DateTime} from 'luxon';
+import {ErrorNotification} from '../../error-notification/error-notification';
 
 const HOUR = 3_600_000;
 
 @Component({
-  imports: [FormsModule, RouterLink, ReactiveFormsModule],
+  imports: [FormsModule, RouterLink, ReactiveFormsModule, ErrorNotification],
   selector: 'app-reservation-datepicker',
   styleUrl: './reservation-form.component.css',
   templateUrl: './reservation-form.component.html',

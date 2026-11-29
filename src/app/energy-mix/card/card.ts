@@ -6,6 +6,7 @@ import {EnergyMixService} from '../energy-mix-service';
 import {FuelShare, GenerationPeriod} from '../generation-period';
 import {map} from 'rxjs';
 import {DatePipe} from '@angular/common';
+import {DateTime} from 'luxon';
 
 @Component({
   imports: [
@@ -18,14 +19,18 @@ import {DatePipe} from '@angular/common';
   host: {class: 'w-full md:w-1/4 min-w-64 shrink-0'}
 })
 export class Card implements OnInit{
-
+  private ZONE = 'Europe/London';
   theme = inject(ThemeService);
   private energyMixService = inject(EnergyMixService);
   day = input(0);
-  apiData: WritableSignal<GenerationPeriod | null>  = signal(null);
+  apiData  = signal<GenerationPeriod | null>(null);
   ngOnInit(): void {
     this.energyMixService.getDataForDay(this.day())
       .subscribe(res => this.apiData.set(res));
+  }
+
+  fmt(iso: string) {
+    return DateTime.fromISO(iso, { zone: this.ZONE }).toFormat("cccc");
   }
 
   option = computed<EChartsCoreOption>(() => ({

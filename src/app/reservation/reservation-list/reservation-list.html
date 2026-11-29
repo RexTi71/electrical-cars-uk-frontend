@@ -1,8 +1,34 @@
-<div class="grid grid-cols-2 h-full w-full">
-  <h2 class="flex items-center content-center mx-auto">Ngifdjgoifdgfdjhgifdojodfj</h2>
-  <div>
-    @for (reservation of reservations(); track $index){
-      <p> {{reservation.id}}{{reservation.chargerName}} {{reservation.start}} {{reservation.end}}</p>
+<div class="grid grid-cols-1 md:grid-cols-2 h-full w-full">
+  <div class="flex flex-col gap-y-5 items-center justify-center ">
+    <h2 class=" mx-auto text-4xl">Preview and cancel <br>any of your booking</h2>
+    <a routerLink="/" class="px-4 py-3 rounded-xl bg-white/15 text-white hover:bg-white/25">← Back</a>
+  </div>
+  <div class="flex-1 min-h-0 bg-main rounded-3xl shadow-lg
+                flex flex-col divide-y divide-slate-100 overflow-y-auto">
+    @for (reservation of reservations(); track reservation.id) {
+      <button class="group w-full flex items-center justify-between gap-3 px-6 py-4
+                       bg-main text-left
+                       hover:bg-slate-50 active:bg-slate-100
+                       focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600
+                       transition-colors cursor-pointer" (click)="cancel(reservation.id)">
+
+        <div class="flex flex-col gap-0.5">
+            <span class="text-base font-semibold text-slate-900">
+              Charger <span class="text-accent">{{ reservation.chargerName }} </span>
+            </span>
+          <span class="text-sm text-slate-500">
+              <span class="mr-3">{{reservation.chargerLocalization}}</span> {{fmt(reservation.start)}} -> {{fmt(reservation.end)}}
+            </span>
+        </div>
+        <div class="bg-red-400/70 rounded-[100%] p-1 shrink-0  transition-transform duration-150
+                        group-hover:translate-x-1 group-hover:text-slate-600">
+          <svg class="w-4 h-4 "
+               fill="white" width="800" height="800" viewBox="0 0 16.001 16.001" xmlns="http://www.w3.org/2000/svg"><path data-name="Path 9" d="M8.707 8 15.854.854a.5.5 0 0 0-.708-.708L8 7.293.854.146a.5.5 0 0 0-.708.708L7.293 8 .146 15.146a.5.5 0 0 0 .708.708L8 8.707l7.146 7.147a.5.5 0 0 0 .708-.708Z"/></svg>
+        </div>
+      </button>
+    }
+    @if (reservations().length === 0){
+      <p class="m-auto text-base md:text-2xl">You do not have any reservations yet, go book one.</p>
     }
   </div>
 </div>
