@@ -2,22 +2,22 @@ import {Component, inject, signal, WritableSignal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {EnergyMixService} from '../energy-mix/energy-mix-service';
 import {ChargeWindowType} from '../energy-mix/generation-period';
-import {DatePipe, DecimalPipe} from '@angular/common';
-import {ErrorNotification} from '../error-notification/error-notification';
-import {DateTime} from 'luxon';
+import {DecimalPipe} from '@angular/common';
+import {ErrorNotification} from '../shared/error-notification/error-notification';
+import {DateTimeFmtPipe} from '../shared/date-time-fmt-pipe';
 
 @Component({
   imports: [
     ReactiveFormsModule,
     DecimalPipe,
-    ErrorNotification
+    ErrorNotification,
+    DateTimeFmtPipe
   ],
   selector: 'app-charge-window',
   styleUrl: './charge-window.css',
   templateUrl: './charge-window.html',
 })
 export class ChargeWindow {
-  private ZONE = 'Europe/London';
   private apiService = inject(EnergyMixService);
   apiData = signal<ChargeWindowType | null>(null);
   chargeForm = new FormGroup({
@@ -27,9 +27,6 @@ export class ChargeWindow {
      Validators.min(1)
    ]),
   });
-  fmt(iso: string) {
-    return DateTime.fromISO(iso, { zone: this.ZONE }).toFormat("ccc d LLL, h.mma");
-  }
   step(controlName: string, delta: number, min: number, max: number) {
     const ctrl = this.chargeForm.get(controlName);
     if (!ctrl) return;

@@ -1,15 +1,13 @@
 import {Component, effect, inject, input, signal} from '@angular/core';
 import {ReservationService} from '../reservation-service';
-import {toSignal} from '@angular/core/rxjs-interop';
 import {ReservationResponse} from '../reservation-request';
-import {DatePipe} from '@angular/common';
-import {DateTime} from 'luxon';
 import {RouterLink} from '@angular/router';
+import {DateTimeFmtPipe} from '../../shared/date-time-fmt-pipe';
 
 @Component({
   imports: [
-    DatePipe,
-    RouterLink
+    RouterLink,
+    DateTimeFmtPipe
   ],
   selector: 'app-reservation-list',
   styleUrl: './reservation-list.css',
@@ -21,9 +19,6 @@ export class ReservationList {
   reservations = signal<ReservationResponse[]>([]);
   readonly ZONE = 'Europe/London';
 
-  fmt(iso: string) {
-    return DateTime.fromISO(iso, { zone: this.ZONE }).toFormat('d/M/yy, h.mm a');
-  }
   constructor() {
     effect(() => {
       this.service.getAllReservationsForEmail(this.email()).subscribe({

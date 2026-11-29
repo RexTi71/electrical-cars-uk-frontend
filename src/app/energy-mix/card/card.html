@@ -1,14 +1,15 @@
 @if(this.energyMix(); as data){
-<div class="h-fit p-5 border-2
-             rounded-md
-            flex flex-col gap-y-4
-            items-center shadow-lg" [class]="cleanest() ? 'border-4 border-green-700' : 'border-accent'">
-  @if (cleanest()) {
-    <span class="bg-green-600 text-white text-sm rounded-full px-3 py-1">Cleanest day</span>
-  }
-    <h3 class="text-accent text-3xl font-bold">{{ fmt(data.day)}}</h3>
-    <div echarts [options]="option()" [theme]="theme.dark() ? 'dark' : ''" class="h-fit w-full">
-    </div>
-  <h3 class="text-2xl text-nowrap">Clean energy share for this day: <b class="text-accent">{{data.cleanEnergyShare}}%</b></h3>
-</div>
+  <div class="h-fit p-5 border-2
+               rounded-2xl
+              flex flex-col gap-y-4
+              items-center shadow-lg" [class]="cleanest() ? 'border-4 border-green-700' : 'border-accent'">
+
+    @if (cleanest()) {
+      <span class="bg-green-600 text-white text-sm rounded-full px-3 py-1">Cleanest day</span>
+    }
+      <h3 class="text-accent text-3xl font-bold">{{ data.day | dateTimeFmt: 'day'}}</h3>
+      <div echarts [options]="option()" [theme]="theme.dark() ? 'dark' : ''" class="h-fit w-full">
+      </div>
+    <h3 class="text-2xl text-nowrap">Clean energy share for this day: <b class="text-accent">{{data.cleanEnergyShare}}%</b></h3>
+  </div>
 }

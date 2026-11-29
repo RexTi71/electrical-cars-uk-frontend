@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReservationForm } from './reservation-form.component';
+import { ReservationForm } from './reservation-form';
 
-describe('ReservationDatepicker', () => {
+describe('ReservationForm', () => {
   let component: ReservationForm;
   let fixture: ComponentFixture<ReservationForm>;
 

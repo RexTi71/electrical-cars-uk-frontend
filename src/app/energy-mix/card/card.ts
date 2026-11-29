@@ -1,9 +1,9 @@
-import {Component, computed, inject, input, OnInit, signal, Signal, WritableSignal} from '@angular/core';
+import {Component, computed, inject, input} from '@angular/core';
 import type { EChartsCoreOption } from 'echarts/core';
 import {NgxEchartsDirective} from 'ngx-echarts';
-import {ThemeService} from '../../theme-switch/theme-service';
+import {ThemeService} from '../../shared/theme-switch/theme-service';
 import {GenerationPeriod} from '../generation-period';
-import {DateTime} from 'luxon';
+import {DateTimeFmtPipe} from '../../shared/date-time-fmt-pipe';
 
 const CLEAN = ['wind', 'solar', 'hydro', 'nuclear', 'biomass'];
 
@@ -21,7 +21,8 @@ const COLORS: Record<string, string> = {
 
 @Component({
   imports: [
-    NgxEchartsDirective
+    NgxEchartsDirective,
+    DateTimeFmtPipe
   ],
   selector: 'app-card',
   styleUrl: './card.css',
@@ -29,14 +30,9 @@ const COLORS: Record<string, string> = {
   host: {class: 'w-full md:w-1/4 min-w-64 shrink-0'}
 })
 export class Card {
-  private ZONE = 'Europe/London';
   theme = inject(ThemeService);
   energyMix = input<GenerationPeriod>()
   cleanest = input(false);
-
-  fmt(iso: string) {
-    return DateTime.fromISO(iso, { zone: this.ZONE }).toFormat("cccc");
-  }
 
   option = computed<EChartsCoreOption>(() => {
     const d = this.energyMix();

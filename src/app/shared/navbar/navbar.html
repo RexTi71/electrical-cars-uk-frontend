@@ -1,18 +1,20 @@
 <nav class="z-50 sticky top-0 w-full shadow-md p-3 flex items-center bg-main/75 backdrop-blur-md">
-
+  <!--Logo-->
   <h2 class="flex-1 text-4xl md:text-5xl">
     Electrical Cars <b class="text-accent">UK</b>
   </h2>
 
+  <!--Links display for wide screens-->
   <div class="hidden md:flex gap-10 ">
-    @for (link of links; track link.path) {
-      <a [href]="link.path" class="text-2xl  lg:text-3xl relative
+    @for (link of links; track link.fragment) {
+      <a routerLink="/" [fragment]="link.fragment" class="text-2xl  lg:text-3xl relative
       after:transition-width after:delay-100 after:duration-300 after:content-[' '] after:w-0 after:h-1 after:absolute after:-bottom-1
       after:left-0 after:bg-accent
       hover:after:w-full">{{ link.text }}</a>
     }
   </div>
 
+  <!--Links display for mobile screens-->
   <div class="md:flex-1 flex justify-end items-center gap-3">
     <app-theme-switch />
     <button class="md:hidden text-3xl" (click)="menuOpen.set(!menuOpen())">
@@ -25,8 +27,8 @@
          class="md:hidden absolute top-full left-0 w-full bg-main
               shadow-md flex flex-col gap-4 p-4
               border-t border-t-gray-500">
-      @for (link of links; track link.path) {
-        <a [href]="link.path" class="text-2xl" (click)="menuOpen.set(false)">
+      @for (link of links; track link.fragment) {
+        <a routerLink="/" [fragment]="link.fragment" class="text-2xl" (click)="menuOpen.set(false)">
           {{ link.text }}
         </a>
       }

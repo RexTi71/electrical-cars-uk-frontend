@@ -1,44 +1,54 @@
 <div class="bg-linear-to-b from-[#6eee87] to-[#5fc52e] dark:to-[#111e0b]
             px-6 py-12 sm:px-10
             flex-1 flex flex-col md:flex-row items-center justify-center
-            gap-8 md:gap-24">
-  <form class="flex flex-col gap-6 items-center
-               justify-center w-full md:w-fit mx-auto" [formGroup]="chargeForm" (ngSubmit)="onSubmit()">
+            gap-8 md:gap-24 min-h-126">
+
+  <form (ngSubmit)="onSubmit()" [formGroup]="chargeForm" class="flex flex-col gap-6 items-center
+               justify-center w-full md:w-fit mx-auto">
     <h2 class="text-3xl/10 md:text-4xl/15 text-center">Find best window for charging</h2>
+
+    <!--Hours input field-->
     <div class="relative inline-flex items-center w-72">
       <input
         class="bg-main rounded-4xl focus:outline-0 pl-4 pr-9 py-2.5 w-full [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-        name="hours"
         formControlName="hours"
-        type="number"
-        min="1"
         max="6"
+        min="1"
+        name="hours"
         placeholder="Hours (1–6)"
+        type="number"
       />
       <div class="absolute right-3 flex flex-col text-gray-500">
         <button
-          type="button"
           (click)="step('hours', 1, 1, 6)"
           aria-label="Increase hours"
-          class="leading-none hover:text-gray-900 active:scale-95 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M14.77 12.79a.75.75 0 01-1.06-.02L10 8.832 6.29 12.77a.75.75 0 11-1.08-1.04l4.25-4.5a.75.75 0 011.08 0l4.25 4.5a.75.75 0 01-.02 1.06z" clip-rule="evenodd" />
+          class="leading-none hover:text-gray-900 active:scale-95 transition cursor-pointer"
+          type="button">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+            <path clip-rule="evenodd"
+                  d="M14.77 12.79a.75.75 0 01-1.06-.02L10 8.832 6.29 12.77a.75.75 0 11-1.08-1.04l4.25-4.5a.75.75 0 011.08 0l4.25 4.5a.75.75 0 01-.02 1.06z"
+                  fill-rule="evenodd"/>
           </svg>
         </button>
         <button
-          type="button"
           (click)="step('hours', -1, 1, 6)"
           aria-label="Decrease hours"
-          class="leading-none hover:text-gray-900 active:scale-95 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          class="leading-none hover:text-gray-900 active:scale-95 transition cursor-pointer"
+          type="button">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+            <path clip-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                  fill-rule="evenodd"/>
           </svg>
         </button>
       </div>
     </div>
+
+  <!--Validation error display-->
     @if (chargeForm.controls.hours.touched && chargeForm.controls.hours.errors) {
       <app-error-notification message="Enter a number from 1 to 6"/>
     }
+
     <button
       class="bg-accent text-white rounded-4xl cursor-pointer px-5 py-2.5 shadow-md w-52
          hover:bg-green-800 hover:shadow-lg
@@ -49,20 +59,23 @@
       Calculate
     </button>
   </form>
-  @if (apiData(); as data){
-    <div class="bg-main rounded-3xl shadow-md p-8
+
+  <!--Best charging window display card-->
+  @if (apiData(); as data) {
+    <div animate.enter="fade-in" class="bg-main rounded-3xl shadow-md p-8
                 w-full md:w-1/2 max-w-md mx-auto
                 min-h-64 md:min-h-96
                 flex flex-col items-center justify-center gap-8 text-center
-                border border-accent" animate.enter="fade-in">
+                border border-accent">
       <h2 class="text-3xl">Good time for charging is between</h2>
       <p class="text-xl md:text-2xl text-accent font-bold">
-        {{ fmt(data.start)}}<br>
+        {{ data.start | dateTimeFmt: 'long' }}<br>
         <span class="text-foreground font-normal"> and</span><br>
-        {{fmt(data.end)}}
+        {{ data.end | dateTimeFmt: 'long' }}
       </p>
       <p class="text-xl md:text-2xl">
-        Average clean Energy: <span class="font-semibold text-accent">{{data.cleanEnergyShare | number:'1.0-1'}}%</span>
+        Average clean Energy: <span class="font-semibold text-accent">{{ data.cleanEnergyShare | number:'1.0-1' }}
+        %</span>
       </p>
     </div>
   }

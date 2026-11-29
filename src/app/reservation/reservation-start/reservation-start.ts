@@ -3,7 +3,7 @@ import {Router, RouterLink} from '@angular/router';
 import {ReservationService} from '../reservation-service';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {FormControl, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
-import {ErrorNotification} from '../../error-notification/error-notification';
+import {ErrorNotification} from '../../shared/error-notification/error-notification';
 
 @Component({
   imports: [

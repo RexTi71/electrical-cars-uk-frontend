@@ -17,6 +17,7 @@
     }
   </div>
 
+  <!--Reservation time picker-->
   <div class="flex-1 min-h-0 overflow-y-auto">
     <div class="grid grid-cols-3 md:grid-cols-4 gap-2">
       @for (s of slots(); track s.hour) {
@@ -31,10 +32,10 @@
         </button>
       }
     </div>
-
   </div>
+  
+  <!--Email form-->
   <form class="contents">
-
     <input class="bg-main w-60 m-auto p-2.5 rounded-2xl focus:outline-0"
            type="email" [formControl]="email" placeholder="email address">
 
@@ -57,4 +58,5 @@
     </button>
   </div>
   </form>
+
 </div>

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {Navbar} from './navbar/navbar';
+import {Navbar} from './shared/navbar/navbar';
 import {EnergyMix} from './energy-mix/energy-mix';
 import {ChargeWindow} from './charge-window/charge-window';
 

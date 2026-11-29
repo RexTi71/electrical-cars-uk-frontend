@@ -16,6 +16,7 @@
   --color-accent: #37A02C;
   --color-main: var(--bg);
   --color-foreground: var(--text);
+  --color-slick: #e2e8f0;
 }
 body,html{
   scroll-behavior: smooth;
@@ -23,5 +24,6 @@ body,html{
   color: var(--text);
   font-family: var(--font);
   transition: background-color 200ms, color 200ms;
+
 }
 
