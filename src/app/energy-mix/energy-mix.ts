@@ -15,7 +15,7 @@ import {toSignal} from '@angular/core/rxjs-interop';
 export class EnergyMix {
   private service = inject(EnergyMixService);
 
-  apiData = toSignal(this.service.getDataForDay(), {initialValue:[]})
+  apiData = toSignal(this.service.getEnergyMixData(), {initialValue:[]})
 
   // Index of the entry with the highest cleanEnergyShare (-1 if empty)
   bestIndex = computed(() => {

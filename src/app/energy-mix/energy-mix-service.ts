@@ -1,17 +1,17 @@
 import {inject, Service} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {ChargeWindowType, GenerationPeriod} from './generation-period';
+import {environment} from '../../environments/environment';
 
 @Service()
 export class EnergyMixService {
   private httpClient = inject(HttpClient);
+  private apiUrl = environment.apiUrl;
 
-  //TODO:Temporary retrieving file to not call api everytime
-  getDataForDay(){
-    return this.httpClient.get<GenerationPeriod[]>('/data/generation-mix-example.json');
+  getEnergyMixData(){
+    return this.httpClient.get<GenerationPeriod[]>(`${this.apiUrl}energy/mix`);
   }
-  //TODO:Temporary retrieving file to not call api everytime
   getChargeWindow(hours: number) {
-    return this.httpClient.get<ChargeWindowType>('/data/charge-window-example.json');
+    return this.httpClient.get<ChargeWindowType>(`${this.apiUrl}energy/charge-window`, {params: {duration: hours}});
   }
 }
