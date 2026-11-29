@@ -36,6 +36,12 @@
       }
     </div>
   </div>
-  <div class="flex items-center justify-center">Here will be list of reservations</div>
+  <div class="flex flex-col gap-y-5 items-center justify-center">
+    <h2 class="text-4xl/15">Check reservations for email</h2>
+    <form class="contents" (ngSubmit)="submit()">
+      <input class="bg-main rounded-2xl p-2.5 focus:outline-0" [formControl]="email" type="email" placeholder="email address">
+      <input class="bg-main rounded-2xl p-2.5 px-5 shadow-md cursor-pointer" type="submit" value="Check">
+    </form>
+  </div>
 
 </div>

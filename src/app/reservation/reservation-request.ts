@@ -8,6 +8,7 @@ export interface ReservationRequest {
 }
 
 export interface ReservationResponse {
+  id: number,
   chargerName: string,
   start: string,
   end: string

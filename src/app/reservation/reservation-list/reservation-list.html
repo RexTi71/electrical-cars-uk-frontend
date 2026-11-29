@@ -1,0 +1,8 @@
+<div class="grid grid-cols-2 h-full w-full">
+  <h2 class="flex items-center content-center mx-auto">Ngifdjgoifdgfdjhgifdojodfj</h2>
+  <div>
+    @for (reservation of reservations(); track $index){
+      <p> {{reservation.id}}{{reservation.chargerName}} {{reservation.start}} {{reservation.end}}</p>
+    }
+  </div>
+</div>

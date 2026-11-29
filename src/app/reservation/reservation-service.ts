@@ -16,6 +16,12 @@ export class ReservationService {
       { params: { date: from.toUTC().toISO()! } }
     );
   }
+
+  getAllReservationsForEmail(email: string){
+    return this.httpClient.get<ReservationResponse[]>('http://localhost:8080/api/reservations',
+      {params: {email: email}});
+  }
+
   sendBookingRequest(request: ReservationRequest){
     return this.httpClient.post('http://localhost:8080/api/reservations', request);
   }
