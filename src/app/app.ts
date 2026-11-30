@@ -13,6 +13,5 @@ import {ToastService} from './shared/toast/toast-service';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('frontend');
   toastService = inject(ToastService);
 }
