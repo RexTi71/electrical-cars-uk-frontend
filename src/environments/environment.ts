@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'backendurl',
+  apiUrl: 'https://electrical-cars-uk-backend.onrender.com',
 };
