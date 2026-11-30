@@ -11,7 +11,11 @@ export function globalErrorHandler(
   return next(req).pipe(
     catchError((error) => {
       if(error instanceof HttpErrorResponse){
-        toastService.error(error.error.reason);
+        const message =
+          error.status === 0
+            ? 'Cannot reach the server. Check your connection.'
+            : error.error?.reason ?? 'Unexpected server error.';
+        toastService.error(message);
       }
       return throwError(() => error);
     }),

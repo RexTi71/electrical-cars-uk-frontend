@@ -2,10 +2,12 @@ import {Component, computed, inject} from '@angular/core';
 import {Card} from './card/card';
 import {EnergyMixService} from './energy-mix-service';
 import {toSignal} from '@angular/core/rxjs-interop';
+import {ErrorNotification} from '../shared/error-notification/error-notification';
 
 @Component({
   imports: [
-    Card
+    Card,
+    ErrorNotification
   ],
   selector: 'app-energy-mix',
   styleUrl: './energy-mix.css',

@@ -10,6 +10,6 @@
       <h3 class="text-accent text-3xl font-bold">{{ data.day | dateTimeFmt: 'day'}}</h3>
       <div echarts [options]="option()" [theme]="theme.dark() ? 'dark' : ''" class="h-fit w-full">
       </div>
-    <h3 class="text-2xl text-nowrap">Clean energy share for this day: <b class="text-accent">{{data.cleanEnergyShare}}%</b></h3>
+    <h3 class="text-2xl min-[1810px]:text-nowrap">Clean energy share for this day: <b class="text-accent">{{data.cleanEnergyShare}}%</b></h3>
   </div>
 }

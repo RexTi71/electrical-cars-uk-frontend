@@ -20,7 +20,6 @@ export class ReservationList {
 
   email = input.required<string>();
   reservations = signal<ReservationResponse[]>([]);
-  readonly ZONE = 'Europe/London';
 
   constructor() {
     effect(() => {
@@ -30,11 +29,11 @@ export class ReservationList {
     });
   }
   cancel(id: number){
-    this.service.cancelReservation(id).subscribe(res =>{
-      if(res.status === 204){
+    this.service.cancelReservation(id).subscribe(res => {
+      if (res.status === 204) {
+        this.reservations.update(list => list.filter(r => r.id !== id));
         this.toastService.success('Successfully canceled reservation');
       }
     });
-    this.reservations.update(a => a.splice(id,1));
   }
 }

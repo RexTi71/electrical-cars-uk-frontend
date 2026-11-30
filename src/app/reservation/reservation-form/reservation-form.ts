@@ -1,6 +1,6 @@
 import {Component, computed, effect, inject, input, signal} from '@angular/core';
 import {FormControl, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {ReservationService} from '../reservation-service';
 import {ReservationRequest, ReservationResponse} from '../reservation-request';
 import {DateTime} from 'luxon';
@@ -20,8 +20,10 @@ export class ReservationForm {
   readonly durations = [1, 2, 3, 4, 5, 6];
   readonly hours = Array.from({ length: 24 }, (_, i) => i);
   readonly today = DateTime.now().setZone(this.ZONE).toISODate()!;
+
   private service = inject(ReservationService);
   private toastService = inject(ToastService);
+  private router = inject(Router);
 
   id = input.required<string>();
 
@@ -82,6 +84,10 @@ export class ReservationForm {
   }
 
   submit() {
+    if (this.email.invalid) {
+      this.email.markAsTouched();
+      return;
+    }
     const sel = this.selected();
     if (sel === null) return;
 
@@ -93,10 +99,9 @@ export class ReservationForm {
       email: this.email.value ?? '',
     };
 
-    this.service.sendBookingRequest(request).subscribe((res)=>{
-        this.selected.set(null);
-        this.load(request.chargerId, DateTime.fromISO(this.day(), { zone: this.ZONE }));
-        this.toastService.success(res.response);
+    this.service.sendBookingRequest(request).subscribe(res => {
+      this.toastService.success(res.response);
+      this.router.navigate(['/']);
     });
   }
 }

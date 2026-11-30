@@ -36,35 +36,36 @@ export class Card {
 
   option = computed<EChartsCoreOption>(() => {
     const d = this.energyMix();
-    const mix = [...(d?.generationMix ?? [])].sort(
-      (a, b) =>
-        Number(CLEAN.includes(b.fuel)) - Number(CLEAN.includes(a.fuel)) ||
-        b.perc - a.perc
-    );
-    const clean = d?.cleanEnergyShare ?? 0;
+    const mix = [...(d?.generationMix ?? [])]
+      .filter(m => m.perc > 0)
+      .sort(
+        (a, b) =>
+          Number(CLEAN.includes(b.fuel)) - Number(CLEAN.includes(a.fuel)) ||
+          b.perc - a.perc
+      );
 
     return {
       backgroundColor: 'transparent',
       tooltip: { trigger: 'item', valueFormatter: (v: number) => v.toFixed(1) + '%' },
+      legend: {
+        bottom: 0,
+        left: 'center',
+        itemWidth: 10,
+        itemHeight: 10,
+        textStyle: { fontSize: 12 },
+      },
       series: [
-        {
-          name: 'Clean share',
-          type: 'pie',
-          radius: ['18%', '32%'],
-          label: { show: false },
-          labelLine: { show: false },
-          data: [
-            { name: 'Clean', value: clean, itemStyle: { color: '#16a34a' } },
-            { name: 'Not clean', value: 100 - clean, itemStyle: { color: '#9ca3af' } },
-          ],
-        },
         {
           name: 'Energy share',
           type: 'pie',
-          radius: ['48%', '70%'],
-          avoidLabelOverlap: false,
+          center: ['50%', '45%'],
+          radius: ['50%', '72%'],
           label: { show: false },
           labelLine: { show: false },
+          padAngle: 3,
+          itemStyle: {
+            borderRadius: 5
+          },
           data: mix.map(m => ({
             name: m.fuel,
             value: m.perc,

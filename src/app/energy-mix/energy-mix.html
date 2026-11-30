@@ -4,5 +4,7 @@
             p-10">
   @for(data of apiData(); track data.day;let i = $index){
     <app-card [energyMix]="apiData().at($index)" [cleanest]="i === bestIndex()" />
+  } @empty {
+    <app-error-notification message="Couldn't load energy mix forecast"/>
   }
 </div>

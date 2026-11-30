@@ -1,4 +1,4 @@
-<div class="bg-linear-to-b from-[#6eee87] to-[#5fc52e] dark:to-[#111e0b]
+<div class="bg-linear-to-b from-[#6eee87] to-[#5fc52e] dark:from-[#111e0b]
             px-6 py-12 sm:px-10
             flex-1 flex flex-col md:flex-row items-center justify-center
             gap-8 md:gap-24 min-h-126">
@@ -78,5 +78,7 @@
         %</span>
       </p>
     </div>
+  } @else {
+    <app-error-notification class="m-auto text-2xl" message="Couldn't retrieve data about charging window"/>
   }
 </div>

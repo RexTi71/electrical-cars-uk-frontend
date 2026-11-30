@@ -7,13 +7,15 @@
   --bg: #ffffff;
   --text: #111111;
   --font: "Sansation", sans-serif;
+  --accent: #37A02C;
 }
 .dark {
   --bg: #424141;
   --text: #ffffff;
+  --accent:#287520;
 }
 @theme{
-  --color-accent: #37A02C;
+  --color-accent: var(--accent);
   --color-main: var(--bg);
   --color-foreground: var(--text);
   --color-slick: #e2e8f0;
