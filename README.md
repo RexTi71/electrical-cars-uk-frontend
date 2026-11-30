@@ -26,3 +26,9 @@
 ## Dodatki
 - Jasny i ciemny motyw
 - Responsywny layout dla różnych szerokości ekranów.
+- Globalny interceptor obsługujący blędy przy zapytaniach do backendu.
+---
+## Testy
+Testy na froncie napisałem dla miejsc z logiką, w której łatwo o cichy błąd lub złą rezerwację:
+- **Formularz rezerwacji** - logika dostępności godzin i walidacji formularza jest kluczowa dla rezerwacji, a pomyłka przy nakładaniu terminów prowadzi do błędnych slotów albo niepotrzebnych zapytań do backendu.
+- **DateTimeFmtPipe** - konwersja stref czasowych i obsługa pustych wartości łatwo potrafią dać zły wynik bez rzucenia błędu, przez co użytkownik widziałby błędną godzinę.
