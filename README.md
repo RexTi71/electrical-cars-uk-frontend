@@ -27,6 +27,7 @@
 - Jasny i ciemny motyw
 - Responsywny layout dla różnych szerokości ekranów.
 - Globalny interceptor obsługujący blędy przy zapytaniach do backendu.
+- Automatyczne testy (CI) na GitHub.
 ---
 ## Testy
 Testy na froncie napisałem dla miejsc z logiką, w której łatwo o cichy błąd lub złą rezerwację:
